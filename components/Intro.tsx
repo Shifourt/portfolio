@@ -1,65 +1,23 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion, useAnimationControls } from "framer-motion";
+import { motion } from "framer-motion";
 
 /**
  * Intro splash — plays once per session before the page is revealed.
  * The big "SH." appears in the middle: S and H fade up, then the dot
- * drops with real spring physics — it lands on the S and bounces ONCE,
- * hops onto the H and bounces ONCE, then drops into its place with
- * one small bounce. When the sequence finishes, onDone fires and the
- * logo (shared layoutId "site-logo") flies into the nav bar.
+ * travels one continuous bouncing arc, like a real ball — it falls
+ * onto the S, bounces up, arcs over and lands on the H, bounces up
+ * smaller, then drops into its place with one small bounce. The dot
+ * moves right at a steady speed while gravity bends its path into
+ * parabolas (linear x, eased y). When the sequence finishes, onDone
+ * fires and the logo (shared layoutId "site-logo") flies into the nav.
  */
 export default function Intro({ onDone }: { onDone: () => void }) {
-  const dot = useAnimationControls();
-
   useEffect(() => {
-    let cancelled = false;
-    const run = async () => {
-      // Let S and H settle first.
-      await new Promise((r) => setTimeout(r, 550));
-      if (cancelled) return;
-      // Fade the dot in as the fall starts.
-      await dot.start({ opacity: 1, transition: { duration: 0.15 } });
-      if (cancelled) return;
-      // Drop onto the S — the spring overshoots once, then settles.
-      await dot.start({
-        x: -99,
-        y: -70,
-        transition: { type: "spring", stiffness: 700, damping: 15 },
-      });
-      if (cancelled) return;
-      // Hop up and across to above the H.
-      await dot.start({
-        x: -42,
-        y: -110,
-        transition: { type: "spring", stiffness: 450, damping: 16 },
-      });
-      if (cancelled) return;
-      // Land on the H — one bounce.
-      await dot.start({
-        y: -70,
-        transition: { type: "spring", stiffness: 700, damping: 15 },
-      });
-      if (cancelled) return;
-      // Drop into its place — one small bounce.
-      await dot.start({
-        x: 0,
-        y: 0,
-        transition: { type: "spring", stiffness: 700, damping: 21 },
-      });
-      if (cancelled) return;
-      // Let the full logo sit for a beat, then hand over to the nav.
-      await new Promise((r) => setTimeout(r, 550));
-      if (cancelled) return;
-      onDone();
-    };
-    run();
-    return () => {
-      cancelled = true;
-    };
-  }, [dot, onDone]);
+    const t = setTimeout(onDone, 2900);
+    return () => clearTimeout(t);
+  }, [onDone]);
 
   return (
     <motion.div
@@ -92,8 +50,29 @@ export default function Intro({ onDone }: { onDone: () => void }) {
         </motion.span>
         <motion.span
           className="text-volt"
-          initial={{ opacity: 0, x: -99, y: -140 }}
-          animate={dot}
+          initial={{ opacity: 0, x: -130, y: -140 }}
+          animate={{
+            opacity: [0, 1, 1, 1, 1, 1, 1, 1],
+            x: [-130, -99, -70, -42, -21, 0, 0, 0],
+            y: [-140, -70, -112, -70, -95, 0, -12, 0],
+          }}
+          transition={{
+            duration: 1.8,
+            delay: 0.55,
+            times: [0, 0.2, 0.39, 0.58, 0.71, 0.85, 0.93, 1],
+            x: { ease: "linear" },
+            y: {
+              ease: [
+                "easeIn",
+                "easeOut",
+                "easeIn",
+                "easeOut",
+                "easeIn",
+                "easeOut",
+                "easeIn",
+              ],
+            },
+          }}
         >
           .
         </motion.span>
