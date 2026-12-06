@@ -109,9 +109,6 @@ export default function Hero() {
             className="hidden lg:block"
           >
             <RubikCube />
-            <p className="-mt-2 text-center text-xs uppercase tracking-[0.2em] text-muted/70">
-              Drag the cube
-            </p>
           </motion.div>
         </div>
 

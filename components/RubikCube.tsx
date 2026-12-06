@@ -40,7 +40,9 @@ export default function RubikCube({ className = "" }: { className?: string }) {
     const size = mount.clientWidth || 420;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-    camera.position.set(4.2, 3.4, 6.4);
+    // Far enough back (and the group scaled down) that the cube's
+    // corners never clip the canvas edge, even mid-twist.
+    camera.position.set(5, 4, 8);
     camera.lookAt(0, 0, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -60,6 +62,7 @@ export default function RubikCube({ className = "" }: { className?: string }) {
 
     // The cube: 27 rounded cubies, 0.96 wide with a 0.06 gap.
     const group = new THREE.Group();
+    group.scale.setScalar(0.82);
     group.rotation.set(0.35, -0.6, 0);
     scene.add(group);
 
