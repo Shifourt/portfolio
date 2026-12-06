@@ -12,7 +12,13 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Nav({ introDone }: { introDone: boolean }) {
+export default function Nav({
+  introDone,
+  onReplayIntro,
+}: {
+  introDone: boolean;
+  onReplayIntro: () => void;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
@@ -45,8 +51,9 @@ export default function Nav({ introDone }: { introDone: boolean }) {
         <motion.a
           href="#top"
           layoutId="site-logo"
+          onClick={onReplayIntro}
           className="font-display text-xl font-bold tracking-tight"
-          aria-label="Shifat Hossain — back to top"
+          aria-label="Shifat Hossain — back to top (click to replay the intro)"
           initial={false}
           animate={{ opacity: introDone ? 1 : 0 }}
           transition={{ duration: 0.3 }}

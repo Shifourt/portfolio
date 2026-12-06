@@ -4,14 +4,16 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 
 /**
- * Intro splash — plays once per session before the page is revealed.
+ * Intro splash — plays once per session before the page is revealed
+ * (click the "SH." logo in the nav to replay it any time).
  * The big "SH." appears in the middle: S and H fade up, then the dot
- * travels one continuous bouncing arc, like a real ball — it falls
- * onto the S, bounces up, arcs over and lands on the H, bounces up
- * smaller, then drops into its place with one small bounce. The dot
- * moves right at a steady speed while gravity bends its path into
- * parabolas (linear x, eased y). When the sequence finishes, onDone
- * fires and the logo (shared layoutId "site-logo") flies into the nav.
+ * travels one continuous bouncing arc, like a real ball. The dot is
+ * two nested elements so the motion stays clean: the outer one carries
+ * it right at a steady speed, the inner one bounces it up and down
+ * under gravity. It falls onto the S, bounces up, arcs over and lands
+ * on the H, bounces up smaller, then drops into its place with one
+ * small bounce. When the sequence finishes, onDone fires and the logo
+ * (shared layoutId "site-logo") flies into the nav bar.
  */
 export default function Intro({ onDone }: { onDone: () => void }) {
   useEffect(() => {
@@ -48,20 +50,29 @@ export default function Intro({ onDone }: { onDone: () => void }) {
         >
           H
         </motion.span>
+        {/* Outer: steady speed to the right. Inner: gravity bounce up/down. */}
         <motion.span
-          className="text-volt"
-          initial={{ opacity: 0, x: -130, y: -140 }}
+          className="inline-block"
+          initial={{ x: -130, opacity: 0 }}
           animate={{
-            opacity: [0, 1, 1, 1, 1, 1, 1, 1],
             x: [-130, -99, -70, -42, -21, 0, 0, 0],
-            y: [-140, -70, -112, -70, -95, 0, -12, 0],
+            opacity: [0, 1, 1, 1, 1, 1, 1, 1],
           }}
           transition={{
             duration: 1.8,
             delay: 0.55,
             times: [0, 0.2, 0.39, 0.58, 0.71, 0.85, 0.93, 1],
-            x: { ease: "linear" },
-            y: {
+            ease: "linear",
+          }}
+        >
+          <motion.span
+            className="inline-block text-volt"
+            initial={{ y: -140 }}
+            animate={{ y: [-140, -70, -112, -70, -95, 0, -12, 0] }}
+            transition={{
+              duration: 1.8,
+              delay: 0.55,
+              times: [0, 0.2, 0.39, 0.58, 0.71, 0.85, 0.93, 1],
               ease: [
                 "easeIn",
                 "easeOut",
@@ -71,10 +82,10 @@ export default function Intro({ onDone }: { onDone: () => void }) {
                 "easeOut",
                 "easeIn",
               ],
-            },
-          }}
-        >
-          .
+            }}
+          >
+            .
+          </motion.span>
         </motion.span>
       </motion.div>
     </motion.div>
