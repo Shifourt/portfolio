@@ -1,0 +1,136 @@
+import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
+import { projects, type Project } from "@/lib/data";
+
+function LockIcon() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 shrink-0"
+    >
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+  );
+}
+
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li
+          key={tag}
+          className="rounded-full border border-line bg-ink px-3 py-1 text-xs text-muted"
+        >
+          {tag}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function FeaturedCard({ project }: { project: Project }) {
+  return (
+    <Reveal>
+      <article className="group relative overflow-hidden rounded-3xl border border-volt/40 bg-coal p-8 transition-colors duration-300 hover:border-volt sm:p-10">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-volt/15 blur-[80px]"
+        />
+        <div className="relative">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full bg-volt px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink">
+              Featured project
+            </span>
+            <span className="text-sm text-muted">Full-stack · End to end</span>
+          </div>
+          <h3 className="mt-6 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            {project.title}
+          </h3>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            {project.description}
+          </p>
+          <Tags tags={project.tags} />
+          <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-line bg-ink px-4 py-2 text-sm text-paper/90">
+            <LockIcon />
+            Private repo — available on request
+          </p>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+function SampleCard({ project, delay }: { project: Project; delay: number }) {
+  return (
+    <Reveal delay={delay}>
+      <article className="group flex h-full flex-col rounded-3xl border border-line bg-coal p-7 transition-all duration-300 hover:-translate-y-1 hover:border-volt/60">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="font-display text-2xl font-bold tracking-tight">
+            {project.title}
+          </h3>
+          <span className="shrink-0 rounded-full border border-line px-3 py-1 text-xs uppercase tracking-wider text-muted">
+            Sample
+          </span>
+        </div>
+        <p className="mt-3 flex-1 leading-relaxed text-muted">
+          {project.description}
+        </p>
+        <Tags tags={project.tags} />
+        <a
+          href={project.link ?? "#"}
+          className="mt-6 inline-flex items-center gap-2 font-semibold text-paper transition-colors hover:text-volt"
+          aria-label={`View ${project.title} (sample project)`}
+        >
+          View project
+          <ArrowIcon />
+        </a>
+      </article>
+    </Reveal>
+  );
+}
+
+export default function Projects() {
+  const featured = projects.find((p) => p.featured);
+  const samples = projects.filter((p) => !p.featured);
+
+  return (
+    <section id="projects" className="scroll-mt-24 border-t border-line py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeading index="03" label="Projects" title="Work I'm proud of." />
+        <div className="mt-12 space-y-6">
+          {featured && <FeaturedCard project={featured} />}
+          <div className="grid gap-6 md:grid-cols-3">
+            {samples.map((project, i) => (
+              <SampleCard key={project.title} project={project} delay={i * 0.1} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
