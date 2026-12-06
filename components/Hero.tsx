@@ -15,12 +15,16 @@ const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export default function Hero() {
   return (
     <section id="top" className="noise relative overflow-hidden bg-grid pb-20 pt-32 sm:pt-40">
-      {/* Volt glow, top right */}
+      {/* Particles as the hero's background layer — right side only.
+          They sit behind the content, so the cube floats on them
+          with no background of its own. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 right-[-10%] h-96 w-96 rounded-full bg-volt/20 blur-[120px]"
-      />
-      {/* Second glow, bottom left */}
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[45%] lg:block"
+      >
+        <CubeParticles />
+      </div>
+      {/* Second glow, bottom left, away from the cube */}
       <div
         aria-hidden
         className="pointer-events-none absolute -bottom-40 left-[-8%] h-80 w-80 rounded-full bg-volt/10 blur-[110px]"
@@ -100,9 +104,8 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Cube column — in the normal flow, so it can never overlap the text.
-              Hidden on small screens. Particles live only here, on the
-              right side of the hero, around the cube. */}
+          {/* Cube column — just the cube, nothing behind it.
+              It floats straight on the hero background. */}
           <motion.div
             aria-hidden
             initial={{ opacity: 0, scale: 0.9 }}
@@ -110,10 +113,7 @@ export default function Hero() {
             transition={{ duration: 0.9, delay: 0.3, ease }}
             className="relative hidden lg:block"
           >
-            <CubeParticles />
-            <div className="relative">
-              <RubikCube />
-            </div>
+            <RubikCube />
           </motion.div>
         </div>
 

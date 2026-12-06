@@ -3,8 +3,9 @@
 import { useEffect, useRef } from "react";
 
 /**
- * A sparse particle field that lives ONLY inside the cube's column
- * on the right of the hero — never across the whole page.
+ * A sparse particle field for the hero's background — used only on
+ * the RIGHT side of the hero, behind the cube. Never across the
+ * whole page, never behind the headline.
  * Volt + paper dots, a few faint links, gentle drift and mouse
  * repulsion. Pauses off-screen / when the tab is hidden, and draws
  * one static frame under prefers-reduced-motion.
@@ -41,8 +42,8 @@ export default function CubeParticles({ className = "" }: { className?: string }
     let mouse = { x: -9999, y: -9999 };
 
     const seed = () => {
-      // Sparse on purpose — about 22 dots for the cube's space.
-      const count = 22;
+      // Sparse on purpose — sized to the right-side band, not the whole page.
+      const count = Math.min(60, Math.max(28, Math.floor((width * height) / 22000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -170,6 +171,7 @@ export default function CubeParticles({ className = "" }: { className?: string }
     <canvas
       ref={canvasRef}
       aria-hidden
+      style={{ background: "transparent" }}
       className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
     />
   );
