@@ -12,7 +12,7 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Nav() {
+export default function Nav({ introDone }: { introDone: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
@@ -42,13 +42,17 @@ export default function Nav() {
         className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8"
         aria-label="Main"
       >
-        <a
+        <motion.a
           href="#top"
+          layoutId="site-logo"
           className="font-display text-xl font-bold tracking-tight"
           aria-label="Shifat Hossain — back to top"
+          initial={false}
+          animate={{ opacity: introDone ? 1 : 0 }}
+          transition={{ duration: 0.3 }}
         >
           SH<span className="text-volt">.</span>
-        </a>
+        </motion.a>
         <ul className="hidden items-center gap-7 text-sm text-muted md:flex">
           {links.map((link) => (
             <li key={link.href}>
