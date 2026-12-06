@@ -85,6 +85,7 @@ export type Project = {
   featured?: boolean;
   privateRepo?: boolean;
   link?: string;
+  github?: string;
 };
 
 export const projects: Project[] = [
@@ -108,34 +109,30 @@ export const projects: Project[] = [
     featured: true,
     privateRepo: true,
   },
-  // ── Sample projects below — dummy data for the portfolio.
-  //    Swap them with real work when it's ready. ────────────────
+  // ── Real projects — live on Vercel, code on GitHub. ────────────────
   {
-    title: "ShopSphere",
+    title: "Task Board",
     description:
-      "Multi-vendor e-commerce dashboard with live orders, product management and sales analytics for sellers.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Stripe", "PostgreSQL"],
-    link: "#",
+      "A task board to plan work. Drag tasks between To Do, Doing and Done, filter by priority, search, and everything is saved in your browser.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Drag & Drop", "localStorage"],
+    link: "https://task-board-one-mauve.vercel.app/",
+    github: "https://github.com/Shifourt/task-board",
   },
   {
-    title: "Pulseboard",
+    title: "Weather Dashboard",
     description:
-      "Real-time analytics dashboard that turns raw product data into live charts, funnels and alerts.",
-    tags: [
-      "React",
-      "TypeScript",
-      "TanStack Query",
-      "WebSockets",
-      "Tailwind CSS",
-    ],
-    link: "#",
+      "Search any city for the current weather, today's hourly temperatures and the 7-day forecast. Live data from Open-Meteo — no API key needed.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Open-Meteo"],
+    link: "https://weather-dashboard-pi-lac.vercel.app/",
+    github: "https://github.com/Shifourt/weather-dashboard",
   },
   {
-    title: "Ping",
+    title: "Mini Shop",
     description:
-      "A fast real-time chat app with rooms, typing indicators, file sharing and a clean, quiet interface.",
-    tags: ["React", "Zustand", "WebSockets", "Tailwind CSS", "Node.js"],
-    link: "#",
+      "A small storefront demo. Browse 14 products, search, filter by category, sort by price, and manage a cart that remembers your items.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand"],
+    link: "https://mini-shop-amber.vercel.app/",
+    github: "https://github.com/Shifourt/mini-shop",
   },
 ];
 

@@ -93,22 +93,38 @@ function SampleCard({ project, delay }: { project: Project; delay: number }) {
           <h3 className="font-display text-2xl font-bold tracking-tight">
             {project.title}
           </h3>
-          <span className="shrink-0 rounded-full border border-line px-3 py-1 text-xs uppercase tracking-wider text-muted">
-            Sample
+          <span className="shrink-0 rounded-full border border-volt/50 bg-volt/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-volt">
+            Live
           </span>
         </div>
         <p className="mt-3 flex-1 leading-relaxed text-muted">
           {project.description}
         </p>
         <Tags tags={project.tags} />
-        <a
-          href={project.link ?? "#"}
-          className="mt-6 inline-flex items-center gap-2 font-semibold text-paper transition-colors hover:text-volt"
-          aria-label={`View ${project.title} (sample project)`}
-        >
-          View project
-          <ArrowIcon />
-        </a>
+        <div className="mt-6 flex flex-wrap items-center gap-5">
+          <a
+            href={project.link ?? "#"}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 font-semibold text-paper transition-colors hover:text-volt"
+            aria-label={`View live demo of ${project.title}`}
+          >
+            Live demo
+            <ArrowIcon />
+          </a>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 font-semibold text-muted transition-colors hover:text-volt"
+              aria-label={`View ${project.title} on GitHub`}
+            >
+              GitHub
+              <ArrowIcon />
+            </a>
+          )}
+        </div>
       </article>
     </Reveal>
   );
