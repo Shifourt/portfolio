@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -24,11 +24,12 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const handleIntroDone = () => {
+  // Stable identity so the intro's animation sequence never restarts.
+  const handleIntroDone = useCallback(() => {
     sessionStorage.setItem("sh-intro", "1");
     setShowIntro(false);
     setIntroDone(true);
-  };
+  }, []);
 
   return (
     <>
