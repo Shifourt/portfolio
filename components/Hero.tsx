@@ -2,8 +2,16 @@
 
 import { motion } from "framer-motion";
 import { site } from "@/lib/data";
+import Particles from "@/components/Particles";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const chips = [
+  { label: "React", className: "right-[6%] top-[24%] hidden lg:flex", delay: 0 },
+  { label: "TypeScript", className: "right-[16%] top-[58%] hidden lg:flex", delay: 1.2 },
+  { label: "Next.js", className: "left-[2%] top-[30%] hidden xl:flex", delay: 0.6 },
+  { label: "Tailwind", className: "left-[8%] top-[62%] hidden xl:flex", delay: 1.8 },
+];
 
 export default function Hero() {
   return (
@@ -11,11 +19,42 @@ export default function Hero() {
       id="top"
       className="noise relative overflow-hidden bg-grid pb-20 pt-32 sm:pt-40"
     >
+      {/* Interactive particle field — volt dots that link up and drift away from the cursor */}
+      <Particles />
       {/* Volt glow, top right */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-32 right-[-10%] h-96 w-96 rounded-full bg-volt/20 blur-[120px]"
       />
+      {/* Second glow, bottom left, so the hero isn't empty at the edges */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-40 left-[-8%] h-80 w-80 rounded-full bg-volt/10 blur-[110px]"
+      />
+      {/* Slow orbit ring behind the headline */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-[4%] top-[8%] hidden h-56 w-56 rounded-full border border-dashed border-paper/15 lg:block animate-spin-slow"
+      >
+        <span className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-volt shadow-[0_0_16px_rgba(163,230,53,0.9)]" />
+      </div>
+      {/* Floating tech chips */}
+      {chips.map((chip) => (
+        <motion.span
+          key={chip.label}
+          aria-hidden
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, y: [0, -10, 0] }}
+          transition={{
+            opacity: { duration: 0.8, delay: 0.6 + chip.delay * 0.2 },
+            y: { duration: 5, repeat: Infinity, ease: "easeInOut", delay: chip.delay },
+          }}
+          className={`pointer-events-none absolute z-10 items-center gap-2 rounded-full border border-line bg-coal/80 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-paper/80 backdrop-blur-sm ${chip.className}`}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-volt" />
+          {chip.label}
+        </motion.span>
+      ))}
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <motion.p
           initial={{ opacity: 0, y: 16 }}

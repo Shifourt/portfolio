@@ -81,11 +81,27 @@ body {
   animation: marquee 28s linear infinite;
 }
 
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 36s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-marquee {
+    animation: none;
+  }
+  .animate-spin-slow {
     animation: none;
   }
 }
