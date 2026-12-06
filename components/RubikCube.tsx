@@ -97,17 +97,8 @@ export default function RubikCube({ className = "" }: { className?: string }) {
       }
     }
 
-    // A soft volt glow disc behind the cube, so it never looks flat.
-    const glow = new THREE.Mesh(
-      new THREE.CircleGeometry(2.6, 48),
-      new THREE.MeshBasicMaterial({
-        color: 0xa3e635,
-        transparent: true,
-        opacity: 0.07,
-      })
-    );
-    glow.position.z = -2.2;
-    scene.add(glow);
+    // No backdrop disc behind the cube — it read as a hard circle
+    // on the page, so the cube now floats on the plain hero background.
 
     // Interaction: drag to spin, with a little inertia.
     let dragging = false;
@@ -217,7 +208,6 @@ export default function RubikCube({ className = "" }: { className?: string }) {
       }
       group.rotation.y += (targetRotY - group.rotation.y) * 0.08;
       group.rotation.x += (targetRotX - group.rotation.x) * 0.08;
-      glow.lookAt(camera.position);
       renderer.render(scene, camera);
     };
     raf = requestAnimationFrame(animate);

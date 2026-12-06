@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { site } from "@/lib/data";
+import CubeParticles from "@/components/CubeParticles";
 
 // Lazy-load the 3D cube so Three.js doesn't weigh down the first load.
 const RubikCube = dynamic(() => import("@/components/RubikCube"), {
@@ -100,15 +101,19 @@ export default function Hero() {
           </div>
 
           {/* Cube column — in the normal flow, so it can never overlap the text.
-              Hidden on small screens. */}
+              Hidden on small screens. Particles live only here, on the
+              right side of the hero, around the cube. */}
           <motion.div
             aria-hidden
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.3, ease }}
-            className="hidden lg:block"
+            className="relative hidden lg:block"
           >
-            <RubikCube />
+            <CubeParticles />
+            <div className="relative">
+              <RubikCube />
+            </div>
           </motion.div>
         </div>
 
