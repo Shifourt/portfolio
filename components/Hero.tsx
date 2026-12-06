@@ -14,7 +14,7 @@ const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
   return (
-    <section id="top" className="noise relative overflow-hidden bg-grid pb-20 pt-32 sm:pt-40">
+    <section id="top" className="noise relative overflow-hidden bg-grid pb-20 pt-36 sm:pt-44">
       {/* Particles as the hero's background layer — right side only.
           They sit behind the content, so the cube floats on them
           with no background of its own. */}
@@ -75,7 +75,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2, ease }}
-              className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+              className="mt-10 flex flex-col gap-8"
             >
               <div className="max-w-xl">
                 <p className="font-display text-2xl font-semibold text-paper sm:text-3xl">
