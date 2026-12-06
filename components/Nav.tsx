@@ -12,13 +12,7 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Nav({
-  introDone,
-  onReplayIntro,
-}: {
-  introDone: boolean;
-  onReplayIntro: () => void;
-}) {
+export default function Nav({ onReplayIntro }: { onReplayIntro: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
@@ -48,18 +42,14 @@ export default function Nav({
         className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8"
         aria-label="Main"
       >
-        <motion.a
+        <a
           href="#top"
-          layoutId="site-logo"
           onClick={onReplayIntro}
           className="font-display text-xl font-bold tracking-tight"
           aria-label="Shifat Hossain — back to top (click to replay the intro)"
-          initial={false}
-          animate={{ opacity: introDone ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
         >
           SH<span className="text-volt">.</span>
-        </motion.a>
+        </a>
         <ul className="hidden items-center gap-7 text-sm text-muted md:flex">
           {links.map((link) => (
             <li key={link.href}>

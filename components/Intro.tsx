@@ -12,8 +12,8 @@ import { motion } from "framer-motion";
  * it right at a steady speed, the inner one bounces it up and down
  * under gravity. It falls onto the S, bounces up, arcs over and lands
  * on the H, bounces up smaller, then drops into its place with one
- * small bounce. When the sequence finishes, onDone fires and the logo
- * (shared layoutId "site-logo") flies into the nav bar.
+ * small bounce. When the sequence finishes, the overlay fades out and
+ * the page is simply there — no fly-to-nav, no page fade-in.
  */
 export default function Intro({ onDone }: { onDone: () => void }) {
   useEffect(() => {
@@ -31,8 +31,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
       role="button"
       aria-label="Skip intro"
     >
-      <motion.div
-        layoutId="site-logo"
+      <div
         className="flex items-baseline font-display text-[88px] font-bold leading-none tracking-tight"
         aria-hidden
       >
@@ -87,7 +86,7 @@ export default function Intro({ onDone }: { onDone: () => void }) {
             .
           </motion.span>
         </motion.span>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
