@@ -1,14 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { site } from "@/lib/data";
 import Particles from "@/components/Particles";
 
+// Lazy-load the 3D cube so Three.js doesn't weigh down the first load.
+const RubikCube = dynamic(() => import("@/components/RubikCube"), {
+  ssr: false,
+});
+
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+// Left side only now — the cube lives on the right.
 const chips = [
-  { label: "React", className: "right-[6%] top-[24%] hidden lg:flex", delay: 0 },
-  { label: "TypeScript", className: "right-[16%] top-[58%] hidden lg:flex", delay: 1.2 },
   { label: "Next.js", className: "left-[2%] top-[30%] hidden xl:flex", delay: 0.6 },
   { label: "Tailwind", className: "left-[8%] top-[62%] hidden xl:flex", delay: 1.8 },
 ];
@@ -31,13 +36,19 @@ export default function Hero() {
         aria-hidden
         className="pointer-events-none absolute -bottom-40 left-[-8%] h-80 w-80 rounded-full bg-volt/10 blur-[110px]"
       />
-      {/* Slow orbit ring behind the headline */}
-      <div
+      {/* The cube, in the site theme — top right on desktop, beside the name. Hidden on small screens so it never covers the headline */}
+      <motion.div
         aria-hidden
-        className="pointer-events-none absolute right-[4%] top-[8%] hidden h-56 w-56 rounded-full border border-dashed border-paper/15 lg:block animate-spin-slow"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, delay: 0.3, ease }}
+        className="pointer-events-auto absolute right-[3%] top-[11%] hidden w-[300px] lg:block xl:w-[340px]"
       >
-        <span className="absolute -top-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-volt shadow-[0_0_16px_rgba(163,230,53,0.9)]" />
-      </div>
+        <RubikCube />
+        <p className="pointer-events-none -mt-2 text-center text-xs tracking-[0.2em] text-muted/70 uppercase">
+          Drag the cube
+        </p>
+      </motion.div>
       {/* Floating tech chips */}
       {chips.map((chip) => (
         <motion.span
@@ -69,7 +80,7 @@ export default function Hero() {
           {site.availability}
         </motion.p>
 
-        <h1 className="font-display font-bold leading-[0.9] tracking-tight">
+        <h1 className="font-display font-bold leading-[0.9] tracking-tight lg:max-w-[64%]">
           <motion.span
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}

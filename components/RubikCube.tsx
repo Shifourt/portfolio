@@ -1,0 +1,250 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+
+/**
+ * A clean rotating cube in the site's own theme — dark ink, paper
+ * and volt lime — inspired by the Rubik's cube game in the repo,
+ * but rebuilt from scratch with modern Three.js.
+ *
+ * 3×3 rounded cubies with gaps, a slow auto-rotate, drag to spin,
+ * and a gentle layer twist every few seconds, just like a real cube.
+ * No rainbow colours: every face is a shade from the site palette.
+ * Pauses off-screen / when the tab is hidden, and stays still
+ * (no auto-rotate, no twists) for prefers-reduced-motion.
+ */
+
+// Site palette — keep the cube in theme, not Rubik's rainbow.
+const FACE_COLORS: Record<string, number> = {
+  px: 0xa3e635, // volt
+  nx: 0x65a30d, // volt dark
+  py: 0xf2f1ea, // paper
+  ny: 0x9a9a94, // muted
+  pz: 0xd9f99d, // light volt
+  nz: 0x3f3f46, // zinc
+};
+const INNER = 0x121214; // coal — the inside faces of each cubie
+
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+export default function RubikCube({ className = "" }: { className?: string }) {
+  const mountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const size = mount.clientWidth || 420;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(4.2, 3.4, 6.4);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(size, size);
+    renderer.setClearColor(0x000000, 0);
+    mount.appendChild(renderer.domElement);
+
+    // Soft studio lighting, plus a volt rim light for the theme glow.
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    key.position.set(5, 8, 6);
+    scene.add(key);
+    const rim = new THREE.PointLight(0xa3e635, 18, 20);
+    rim.position.set(-5, -2, -4);
+    scene.add(rim);
+
+    // The cube: 27 rounded cubies, 0.96 wide with a 0.06 gap.
+    const group = new THREE.Group();
+    group.rotation.set(0.35, -0.6, 0);
+    scene.add(group);
+
+    const geo = new RoundedBoxGeometry(0.96, 0.96, 0.96, 4, 0.09);
+    const cubies: THREE.Mesh[] = [];
+    const cubieMaterial = (x: number, y: number, z: number) => {
+      const mat = (face: string | null, color: number) =>
+        new THREE.MeshStandardMaterial({
+          color: face ? color : INNER,
+          roughness: 0.32,
+          metalness: 0.12,
+        });
+      // BoxGeometry material order: +x, -x, +y, -y, +z, -z
+      return [
+        mat(x === 1 ? "px" : null, FACE_COLORS.px),
+        mat(x === -1 ? "nx" : null, FACE_COLORS.nx),
+        mat(y === 1 ? "py" : null, FACE_COLORS.py),
+        mat(y === -1 ? "ny" : null, FACE_COLORS.ny),
+        mat(z === 1 ? "pz" : null, FACE_COLORS.pz),
+        mat(z === -1 ? "nz" : null, FACE_COLORS.nz),
+      ];
+    };
+    for (let x = -1; x <= 1; x++) {
+      for (let y = -1; y <= 1; y++) {
+        for (let z = -1; z <= 1; z++) {
+          const cubie = new THREE.Mesh(geo, cubieMaterial(x, y, z));
+          cubie.position.set(x * 1.02, y * 1.02, z * 1.02);
+          cubie.userData.home = new THREE.Vector3(x, y, z);
+          group.add(cubie);
+          cubies.push(cubie);
+        }
+      }
+    }
+
+    // A soft volt glow disc behind the cube, so it never looks flat.
+    const glow = new THREE.Mesh(
+      new THREE.CircleGeometry(2.6, 48),
+      new THREE.MeshBasicMaterial({
+        color: 0xa3e635,
+        transparent: true,
+        opacity: 0.07,
+      })
+    );
+    glow.position.z = -2.2;
+    scene.add(glow);
+
+    // Interaction: drag to spin, with a little inertia.
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let velX = 0;
+    let velY = 0;
+    let targetRotY = -0.6;
+    let targetRotX = 0.35;
+    const onDown = (e: PointerEvent) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      mount.style.cursor = "grabbing";
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      targetRotY += dx * 0.008;
+      targetRotX += dy * 0.008;
+      targetRotX = Math.max(-1.1, Math.min(1.1, targetRotX));
+      velY = dx * 0.008;
+      velX = dy * 0.008;
+    };
+    const onUp = () => {
+      dragging = false;
+      mount.style.cursor = "grab";
+    };
+    mount.style.cursor = "grab";
+    mount.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+
+    // Layer twist: every few seconds, turn one layer 90°, like the game.
+    let twist: {
+      pivot: THREE.Object3D;
+      axis: THREE.Vector3;
+      angle: number;
+      t: number;
+      members: THREE.Mesh[];
+    } | null = null;
+    let nextTwistAt = performance.now() + 2600;
+    const startTwist = () => {
+      if (reduced) return;
+      const axes: Array<"x" | "y" | "z"> = ["x", "y", "z"];
+      const axisName = axes[Math.floor(Math.random() * 3)];
+      const layer = [-1, 0, 1][Math.floor(Math.random() * 3)];
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      const axis = new THREE.Vector3(
+        axisName === "x" ? 1 : 0,
+        axisName === "y" ? 1 : 0,
+        axisName === "z" ? 1 : 0
+      );
+      const pivot = new THREE.Object3D();
+      group.add(pivot);
+      const members = cubies.filter(
+        (c) => Math.round(c.position[axisName]) === layer
+      );
+      for (const m of members) pivot.attach(m);
+      twist = { pivot, axis, angle: (Math.PI / 2) * dir, t: 0, members };
+    };
+    const finishTwist = () => {
+      if (!twist) return;
+      // Bake the twist into the cubies, then put them back in the group.
+      twist.pivot.updateMatrixWorld(true);
+      for (const m of twist.members) group.attach(m);
+      group.remove(twist.pivot);
+      twist = null;
+      nextTwistAt = performance.now() + 3200 + Math.random() * 1800;
+    };
+
+    let raf = 0;
+    let visible = true;
+    let last = performance.now();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    observer.observe(mount);
+
+    const animate = (now: number) => {
+      raf = requestAnimationFrame(animate);
+      if (!visible || document.hidden) {
+        last = now;
+        return;
+      }
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+
+      if (!reduced) {
+        if (!dragging) {
+          targetRotY += dt * 0.18; // slow auto-rotate
+          targetRotY += velY;
+          targetRotX += velX;
+          velX *= 0.94;
+          velY *= 0.94;
+        }
+        if (!twist && now > nextTwistAt) startTwist();
+        if (twist) {
+          twist.t += dt / 0.9;
+          const k = easeInOut(Math.min(twist.t, 1));
+          twist.pivot.setRotationFromAxisAngle(twist.axis, twist.angle * k);
+          if (twist.t >= 1) finishTwist();
+        }
+      }
+      group.rotation.y += (targetRotY - group.rotation.y) * 0.08;
+      group.rotation.x += (targetRotX - group.rotation.x) * 0.08;
+      glow.lookAt(camera.position);
+      renderer.render(scene, camera);
+    };
+    raf = requestAnimationFrame(animate);
+
+    const onResize = () => {
+      const s = mount.clientWidth || 420;
+      renderer.setSize(s, s);
+    };
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      mount.removeEventListener("pointerdown", onDown);
+      geo.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentElement === mount) {
+        mount.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  return (
+    <div
+      ref={mountRef}
+      aria-hidden
+      className={`relative aspect-square w-full ${className}`}
+    />
+  );
+}

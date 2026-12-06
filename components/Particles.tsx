@@ -39,7 +39,8 @@ export default function Particles({ className = "" }: { className?: string }) {
     let visible = true;
 
     const seed = () => {
-      const count = Math.min(90, Math.max(36, Math.floor((width * height) / 16000)));
+      // Kept light on purpose — the cube is the hero now, not the particles.
+      const count = Math.min(48, Math.max(24, Math.floor((width * height) / 32000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -64,7 +65,7 @@ export default function Particles({ className = "" }: { className?: string }) {
 
     const draw = (t: number) => {
       ctx.clearRect(0, 0, width, height);
-      const linkDist = 120;
+      const linkDist = 100;
 
       // Links between nearby particles
       for (let i = 0; i < particles.length; i++) {
@@ -75,7 +76,7 @@ export default function Particles({ className = "" }: { className?: string }) {
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
           if (dist < linkDist) {
-            const alpha = (1 - dist / linkDist) * 0.14;
+            const alpha = (1 - dist / linkDist) * 0.1;
             ctx.strokeStyle =
               a.volt || b.volt
                 ? `rgba(163, 230, 53, ${alpha})`
