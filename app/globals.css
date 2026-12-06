@@ -94,6 +94,23 @@ body {
   animation: spin-slow 36s linear infinite;
 }
 
+/* Slow, soft drift for the background glows in the lower sections. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(24px, -16px);
+    opacity: 1;
+  }
+}
+
+.animate-drift {
+  animation: drift 9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -102,6 +119,9 @@ body {
     animation: none;
   }
   .animate-spin-slow {
+    animation: none;
+  }
+  .animate-drift {
     animation: none;
   }
 }

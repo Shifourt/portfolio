@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import CubeParticles from "@/components/CubeParticles";
 import { site } from "@/lib/data";
 
 function GitHubIcon() {
@@ -38,8 +39,20 @@ function MailIcon() {
 
 export default function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 border-t border-line py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section
+      id="contact"
+      className="relative scroll-mt-24 overflow-hidden border-t border-line bg-grid py-24 sm:py-32"
+    >
+      {/* The hero's particle field, sparse behind the contact cards. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <CubeParticles />
+      </div>
+      {/* Soft glow that slowly drifts. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 animate-drift rounded-full bg-volt/10 blur-[100px]"
+      />
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading index="06" label="Contact" title="Let's build something fast." />
         <Reveal className="mt-12">
           <p className="max-w-2xl text-lg leading-relaxed text-muted">
@@ -66,7 +79,7 @@ export default function Contact() {
               href={site.github}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-4 rounded-2xl border border-line bg-coal p-6 transition-colors duration-200 hover:border-volt/60"
+              className="group flex items-center gap-4 rounded-2xl border border-line bg-coal p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-volt/60"
             >
               <GitHubIcon />
               <span>
@@ -80,7 +93,7 @@ export default function Contact() {
               href={site.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center gap-4 rounded-2xl border border-line bg-coal p-6 transition-colors duration-200 hover:border-volt/60"
+              className="group flex items-center gap-4 rounded-2xl border border-line bg-coal p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-volt/60"
             >
               <LinkedInIcon />
               <span>
