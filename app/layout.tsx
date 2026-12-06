@@ -30,12 +30,21 @@ export const metadata: Metadata = {
     url: "https://shifathossain.vercel.app",
     siteName: "Shifat Hossain",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Shifat Hossain — Frontend Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Shifat Hossain — Frontend Developer",
     description:
       "Frontend developer from Bangladesh building fast, smooth web apps with React, TypeScript and Tailwind.",
+    images: ["/og-image.png"],
   },
 };
 
