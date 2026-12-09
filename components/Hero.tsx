@@ -9,26 +9,27 @@ const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export default function Hero() {
   return (
     <section id="top" className="noise relative overflow-hidden bg-grid pb-20 pt-36 sm:pt-44">
-      {/* Particles as the hero's background layer — right side only.
-          They sit behind the content. */}
+      {/* Particles as the hero's background layer — full width, behind
+          the centred content. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[45%] lg:block"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
       >
         <CubeParticles />
       </div>
-      {/* Second glow, bottom left */}
+      {/* Glow, bottom centre, behind the buttons */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-40 left-[-8%] h-80 w-80 rounded-full bg-volt/10 blur-[110px]"
+        className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-volt/10 blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Single-column hero: headline and buttons, full width.
-            No absolute positioning, no floating chips — so nothing can
-            drift over the headline. The ambient snake roams the whole
-            page behind the content. */}
-        <div>
+        {/* Single-column hero, centred: headline, buttons and stats
+            all sit in the middle now the cube is gone. No absolute
+            positioning, no floating chips — so nothing can drift over
+            the headline. The ambient snake roams the whole page behind
+            the content. */}
+        <div className="text-center">
           <div>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -71,7 +72,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.2, ease }}
               className="mt-10 flex flex-col gap-8"
             >
-              <div className="max-w-xl">
+              <div className="mx-auto max-w-xl">
                 <p className="font-display text-2xl font-semibold text-paper sm:text-3xl">
                   {site.role}
                   <span className="text-volt"> — </span>
@@ -81,7 +82,7 @@ export default function Hero() {
                   {site.tagline}
                 </p>
               </div>
-              <div className="flex shrink-0 flex-wrap gap-3">
+              <div className="flex shrink-0 flex-wrap justify-center gap-3">
                 <a
                   href="#projects"
                   className="rounded-full bg-volt px-6 py-3 font-semibold text-ink transition-transform duration-200 hover:scale-105"
@@ -124,7 +125,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-16 grid grid-cols-3 gap-4 border-t border-line pt-8"
+          className="mt-16 grid grid-cols-3 gap-4 border-t border-line pt-8 text-center"
         >
           <div>
             <dt className="text-xs uppercase tracking-[0.2em] text-muted">
