@@ -60,11 +60,9 @@ export default function RubikCube({ className = "" }: { className?: string }) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
     // Far enough back (and the group scaled down) that the cube's
-    // corners never clip the canvas edge, even mid-twist. Pulled back a
-    // little further, and looking slightly below centre, so the plate
-    // under the cube fits in the frame with room to spare.
-    camera.position.set(5, 4, 9);
-    camera.lookAt(0, -0.4, 0);
+    // corners never clip the canvas edge, even mid-twist.
+    camera.position.set(5, 4, 8);
+    camera.lookAt(0, 0, 0);
 
     // Creating the renderer throws when the browser can't start WebGL
     // (GPU off, driver blocked, graphics process crashed). Catch it and
@@ -79,24 +77,12 @@ export default function RubikCube({ className = "" }: { className?: string }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(size, size);
     renderer.setClearColor(0x000000, 0);
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     mount.appendChild(renderer.domElement);
 
     // Soft studio lighting, plus a volt rim light for the theme glow.
-    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-    const key = new THREE.DirectionalLight(0xffffff, 2.0);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6);
     key.position.set(5, 8, 6);
-    // The key light casts the cube's shadow onto the plate below.
-    key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
-    key.shadow.camera.left = -4;
-    key.shadow.camera.right = 4;
-    key.shadow.camera.top = 4;
-    key.shadow.camera.bottom = -4;
-    key.shadow.camera.near = 1;
-    key.shadow.camera.far = 30;
-    key.shadow.bias = -0.0005;
     scene.add(key);
     const rim = new THREE.PointLight(0xa3e635, 18, 20);
     rim.position.set(-5, -2, -4);
@@ -132,7 +118,6 @@ export default function RubikCube({ className = "" }: { className?: string }) {
         for (let z = -1; z <= 1; z++) {
           const cubie = new THREE.Mesh(geo, cubieMaterial(x, y, z));
           cubie.position.set(x * 1.02, y * 1.02, z * 1.02);
-          cubie.castShadow = true;
           cubie.userData.home = new THREE.Vector3(x, y, z);
           group.add(cubie);
           cubies.push(cubie);
@@ -140,34 +125,8 @@ export default function RubikCube({ className = "" }: { className?: string }) {
       }
     }
 
-    // The plate: a flat disc platform under the cube, in the site theme —
-    // dark zinc top with a thin volt rim — that catches the cube's real
-    // shadow as it spins and twists. It sits flat like a tabletop (seen at
-    // an angle), not a circle behind the cube, so it reads as a base.
-    const plateGeo = new THREE.CylinderGeometry(2.1, 2.1, 0.12, 64);
-    const plate = new THREE.Mesh(
-      plateGeo,
-      new THREE.MeshStandardMaterial({ color: 0x1e1e22, roughness: 0.55, metalness: 0.25 })
-    );
-    plate.position.y = -2.36;
-    plate.receiveShadow = true;
-    scene.add(plate);
-
-    // Thin volt rim ring around the plate's top edge.
-    const rimGeo = new THREE.TorusGeometry(2.1, 0.035, 12, 96);
-    const rimRing = new THREE.Mesh(
-      rimGeo,
-      new THREE.MeshStandardMaterial({
-        color: 0xa3e635,
-        emissive: 0xa3e635,
-        emissiveIntensity: 0.9,
-        roughness: 0.4,
-        metalness: 0.1,
-      })
-    );
-    rimRing.rotation.x = Math.PI / 2;
-    rimRing.position.y = -2.3;
-    scene.add(rimRing);
+    // No backdrop disc behind the cube — it read as a hard circle
+    // on the page, so the cube now floats on the plain hero background.
 
     // Interaction: drag to spin, with a little inertia.
     let dragging = false;
@@ -295,8 +254,6 @@ export default function RubikCube({ className = "" }: { className?: string }) {
       window.removeEventListener("pointerup", onUp);
       mount.removeEventListener("pointerdown", onDown);
       geo.dispose();
-      plateGeo.dispose();
-      rimGeo.dispose();
       renderer.dispose();
       if (renderer.domElement.parentElement === mount) {
         mount.removeChild(renderer.domElement);
@@ -328,9 +285,6 @@ export default function RubikCube({ className = "" }: { className?: string }) {
                 </div>
               ))}
             </div>
-          </div>
-          <div className="cube-fallback-plate">
-            <div className="cube-fallback-shadow" />
           </div>
         </div>
       </div>
