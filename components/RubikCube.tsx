@@ -41,9 +41,11 @@ export default function RubikCube({ className = "" }: { className?: string }) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
     // Far enough back (and the group scaled down) that the cube's
-    // corners never clip the canvas edge, even mid-twist.
-    camera.position.set(5, 4, 8);
-    camera.lookAt(0, 0, 0);
+    // corners never clip the canvas edge, even mid-twist. Pulled back a
+    // little further, and looking slightly below centre, so the plate
+    // under the cube fits in the frame with room to spare.
+    camera.position.set(5, 4, 9);
+    camera.lookAt(0, -0.4, 0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -54,8 +56,8 @@ export default function RubikCube({ className = "" }: { className?: string }) {
     mount.appendChild(renderer.domElement);
 
     // Soft studio lighting, plus a volt rim light for the theme glow.
-    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const key = new THREE.DirectionalLight(0xffffff, 2.0);
     key.position.set(5, 8, 6);
     // The key light casts the cube's shadow onto the plate below.
     key.castShadow = true;
@@ -114,7 +116,7 @@ export default function RubikCube({ className = "" }: { className?: string }) {
     // dark zinc top with a thin volt rim — that catches the cube's real
     // shadow as it spins and twists. It sits flat like a tabletop (seen at
     // an angle), not a circle behind the cube, so it reads as a base.
-    const plateGeo = new THREE.CylinderGeometry(2.2, 2.2, 0.12, 64);
+    const plateGeo = new THREE.CylinderGeometry(2.1, 2.1, 0.12, 64);
     const plate = new THREE.Mesh(
       plateGeo,
       new THREE.MeshStandardMaterial({ color: 0x1e1e22, roughness: 0.55, metalness: 0.25 })
@@ -124,7 +126,7 @@ export default function RubikCube({ className = "" }: { className?: string }) {
     scene.add(plate);
 
     // Thin volt rim ring around the plate's top edge.
-    const rimGeo = new THREE.TorusGeometry(2.2, 0.035, 12, 96);
+    const rimGeo = new THREE.TorusGeometry(2.1, 0.035, 12, 96);
     const rimRing = new THREE.Mesh(
       rimGeo,
       new THREE.MeshStandardMaterial({
