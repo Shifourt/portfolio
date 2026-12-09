@@ -125,3 +125,92 @@ body {
     animation: none;
   }
 }
+
+/* CSS fallback cube — shown only when the browser can't start WebGL,
+   so the hero never renders a black box. Pure CSS 3D, same palette
+   as the 3D cube, with the same plate underneath it. */
+.cube-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.cube-fallback-scene {
+  width: 200px;
+  height: 200px;
+  perspective: 640px;
+}
+.cube-fallback-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: cube-fallback-spin 26s linear infinite;
+}
+@keyframes cube-fallback-spin {
+  from {
+    transform: rotateX(-18deg) rotateY(32deg);
+  }
+  to {
+    transform: rotateX(-18deg) rotateY(392deg);
+  }
+}
+.cube-fallback-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  padding: 5px;
+  background: #121214;
+  border-radius: 14px;
+}
+.cube-fallback-face--front {
+  transform: translateZ(100px);
+}
+.cube-fallback-face--back {
+  transform: rotateY(180deg) translateZ(100px);
+}
+.cube-fallback-face--right {
+  transform: rotateY(90deg) translateZ(100px);
+}
+.cube-fallback-face--left {
+  transform: rotateY(-90deg) translateZ(100px);
+}
+.cube-fallback-face--top {
+  transform: rotateX(90deg) translateZ(100px);
+}
+.cube-fallback-face--bottom {
+  transform: rotateX(-90deg) translateZ(100px);
+}
+.cube-fallback-cell {
+  border-radius: 7px;
+}
+.cube-fallback-plate {
+  position: relative;
+  margin-top: 26px;
+  width: 300px;
+  height: 58px;
+  border-radius: 50%;
+  background: #1e1e22;
+  border: 2px solid rgba(163, 230, 53, 0.9);
+  box-shadow: 0 0 28px rgba(163, 230, 53, 0.22);
+}
+.cube-fallback-shadow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52%;
+  height: 52%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(10px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cube-fallback-cube {
+    animation: none;
+  }
+}

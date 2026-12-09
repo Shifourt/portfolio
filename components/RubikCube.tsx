@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -29,8 +29,27 @@ const INNER = 0x121214; // coal — the inside faces of each cubie
 
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
+// Fallback cube shown when the browser can't start WebGL at all (GPU off,
+// driver blocked, graphics process crashed). Pure CSS, same palette as the
+// 3D cube, so the hero never renders a black box for any visitor.
+const VOLT = "#a3e635";
+const VOLT_DARK = "#65a30d";
+const VOLT_LIGHT = "#d9f99d";
+const PAPER = "#f2f1ea";
+const MUTED = "#9a9a94";
+const ZINC = "#3f3f46";
+const FALLBACK_FACES: { face: string; cells: string[] }[] = [
+  { face: "front", cells: [VOLT, VOLT_LIGHT, VOLT, VOLT_DARK, VOLT, VOLT_LIGHT, VOLT, VOLT, VOLT_DARK] },
+  { face: "top", cells: [PAPER, MUTED, PAPER, PAPER, PAPER, MUTED, MUTED, PAPER, PAPER] },
+  { face: "right", cells: [VOLT_LIGHT, VOLT, VOLT_LIGHT, VOLT_LIGHT, VOLT_DARK, VOLT_LIGHT, VOLT, VOLT_LIGHT, VOLT_LIGHT] },
+  { face: "back", cells: [ZINC, MUTED, ZINC, MUTED, ZINC, ZINC, ZINC, MUTED, ZINC] },
+  { face: "left", cells: [VOLT_DARK, VOLT, VOLT_DARK, VOLT_DARK, VOLT_LIGHT, VOLT_DARK, VOLT, VOLT_DARK, VOLT_DARK] },
+  { face: "bottom", cells: [MUTED, ZINC, MUTED, ZINC, MUTED, MUTED, ZINC, MUTED, ZINC] },
+];
+
 export default function RubikCube({ className = "" }: { className?: string }) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -47,7 +66,16 @@ export default function RubikCube({ className = "" }: { className?: string }) {
     camera.position.set(5, 4, 9);
     camera.lookAt(0, -0.4, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // Creating the renderer throws when the browser can't start WebGL
+    // (GPU off, driver blocked, graphics process crashed). Catch it and
+    // show the CSS fallback instead of leaving a black box.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      setWebglFailed(true);
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(size, size);
     renderer.setClearColor(0x000000, 0);
@@ -275,6 +303,39 @@ export default function RubikCube({ className = "" }: { className?: string }) {
       }
     };
   }, []);
+
+  if (webglFailed) {
+    return (
+      <div
+        aria-hidden
+        className={`relative aspect-square w-full ${className}`}
+      >
+        <div className="cube-fallback">
+          <div className="cube-fallback-scene">
+            <div className="cube-fallback-cube">
+              {FALLBACK_FACES.map(({ face, cells }) => (
+                <div
+                  key={face}
+                  className={`cube-fallback-face cube-fallback-face--${face}`}
+                >
+                  {cells.map((color, i) => (
+                    <span
+                      key={i}
+                      className="cube-fallback-cell"
+                      style={{ backgroundColor: color }}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="cube-fallback-plate">
+            <div className="cube-fallback-shadow" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
