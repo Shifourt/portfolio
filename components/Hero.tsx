@@ -1,14 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { site } from "@/lib/data";
 import CubeParticles from "@/components/CubeParticles";
-
-// Lazy-load the 3D cube so Three.js doesn't weigh down the first load.
-const RubikCube = dynamic(() => import("@/components/RubikCube"), {
-  ssr: false,
-});
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -16,25 +10,25 @@ export default function Hero() {
   return (
     <section id="top" className="noise relative overflow-hidden bg-grid pb-20 pt-36 sm:pt-44">
       {/* Particles as the hero's background layer — right side only.
-          They sit behind the content, so the cube floats on them
-          with no background of its own. */}
+          They sit behind the content. */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-[45%] lg:block"
       >
         <CubeParticles />
       </div>
-      {/* Second glow, bottom left, away from the cube */}
+      {/* Second glow, bottom left */}
       <div
         aria-hidden
         className="pointer-events-none absolute -bottom-40 left-[-8%] h-80 w-80 rounded-full bg-volt/10 blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Clean two-column hero: text on the left, cube on the right.
-            No absolute positioning, no floating chips, no particles —
-            so nothing can drift over the headline. */}
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
+        {/* Single-column hero: headline and buttons, full width.
+            No absolute positioning, no floating chips — so nothing can
+            drift over the headline. The ambient snake roams the whole
+            page behind the content. */}
+        <div>
           <div>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -124,18 +118,6 @@ export default function Hero() {
               </div>
             </motion.div>
           </div>
-
-          {/* Cube column — just the cube, nothing behind it.
-              It floats straight on the hero background. */}
-          <motion.div
-            aria-hidden
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.3, ease }}
-            className="relative hidden lg:block"
-          >
-            <RubikCube />
-          </motion.div>
         </div>
 
         <motion.dl
