@@ -13,7 +13,7 @@ export default function Hero() {
           the centred content. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 hidden lg:block"
+        className="pointer-events-none absolute inset-0"
       >
         <CubeParticles />
       </div>

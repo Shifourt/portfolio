@@ -14,9 +14,9 @@ import * as React from "react";
  * it pathfinds across a 24px grid towards a code fragment, eats it,
  * grows, and shrinks again when it catches the GC() fragment at max
  * length. It follows the viewport when you scroll (teleporting back
- * onto screen at high speed) and stays hidden on mobile and for
- * prefers-reduced-motion users. Pure decoration — pointer-events-none,
- * never interactive.
+ * onto screen at high speed) and stays off for prefers-reduced-motion
+ * users. Pure decoration — pointer-events-none, never interactive.
+ * It shows on all screen sizes (smaller segments on mobile).
  */
 
 type FragmentKind = "<>" | "{}" | "[]" | "()" | "=>" | "const" | "===" | "<h1>" | "GC()";
@@ -241,7 +241,7 @@ export default function AmbientSnake() {
 
   return (
     <div
-      className="hidden md:block pointer-events-none absolute left-0 top-0 w-full h-full z-0 opacity-60"
+      className="pointer-events-none absolute left-0 top-0 w-full h-full z-0 opacity-60"
       style={{ overflow: "hidden" }}
     >
       {/* Snake Segments */}
