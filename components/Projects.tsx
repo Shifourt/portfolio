@@ -58,7 +58,7 @@ function ProjectListItem({
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className={`group relative w-full overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-volt ${
+      className={`group relative w-full overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-volt sm:p-5 ${
         selected
           ? "border-volt/70 bg-coal shadow-[0_0_36px_-12px_rgba(163,230,53,0.45)]"
           : "border-line bg-coal/50 hover:border-volt/40 hover:bg-coal"
@@ -79,7 +79,7 @@ function ProjectListItem({
             {String(index + 1).padStart(2, "0")}
           </span>
           <span
-            className={`font-display text-lg font-bold tracking-tight transition-colors ${
+            className={`font-display text-base font-bold tracking-tight transition-colors sm:text-lg ${
               selected ? "text-paper" : "text-paper/80 group-hover:text-paper"
             }`}
           >
@@ -150,7 +150,7 @@ function PreviewPanel({ project }: { project: Project }) {
       </div>
 
       {/* Screenshot / demo video */}
-      <div className="relative aspect-[2/1] overflow-hidden bg-ink">
+      <div className="relative aspect-[16/10] overflow-hidden bg-ink sm:aspect-[2/1]">
         <AnimatePresence mode="wait">
           {playing && project.video ? (
             <motion.video
@@ -240,12 +240,14 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading index="03" label="Projects" title="Work I'm proud of." />
         <Reveal>
-          <div className="mt-12 grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            {/* Preview first on mobile (sticky), list below; side by side on desktop */}
-            <div className="sticky top-20 z-10 order-1 lg:order-2 lg:top-24">
+          <div className="mt-10 grid items-start gap-6 sm:mt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            {/* Preview first on mobile/tablet, list below; side by side + sticky on desktop.
+                Not sticky below lg: a pinned preview covers most of a phone screen,
+                especially in landscape. Width capped on tablet so it does not balloon. */}
+            <div className="order-1 mx-auto w-full max-w-2xl lg:sticky lg:top-24 lg:order-2 lg:max-w-none">
               <PreviewPanel key={project.title} project={project} />
             </div>
-            <div className="order-2 flex flex-col gap-3 lg:order-1">
+            <div className="order-2 grid gap-3 sm:grid-cols-2 lg:order-1 lg:flex lg:flex-col">
               {projects.map((p, i) => (
                 <ProjectListItem
                   key={p.title}
