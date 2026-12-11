@@ -12,9 +12,6 @@ Static only — no backend, no database, no API routes, no environment variables
 
 - Animated intro splash and section reveals (Framer Motion), respecting
   `prefers-reduced-motion`
-- Ambient snake game adapted from
-  [nandinigoyaldev/Portfolio](https://github.com/nandinigoyaldev/Portfolio),
-  chasing code fragments across the page
 - Projects, experience, skills and IELTS score sections, all driven by one
   data file: [`lib/data.ts`](lib/data.ts)
 - Downloadable CV (PDF) and Open Graph preview image
