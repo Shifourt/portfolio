@@ -100,7 +100,7 @@ export default function Contact() {
                 <span className="block text-xs font-semibold uppercase tracking-wider text-muted">
                   LinkedIn
                 </span>
-                <span className="block font-semibold">linkedin.com/in/shifathossainhere</span>
+                <span className="block font-semibold">linkedin.com/in/shifathere</span>
               </span>
             </a>
           </div>

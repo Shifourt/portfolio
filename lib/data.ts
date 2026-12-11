@@ -10,7 +10,7 @@ export const site = {
   location: "Shariatpur, Dhaka, Bangladesh",
   email: "shifatwhere@gmail.com",
   github: "https://github.com/Shifourt",
-  linkedin: "https://www.linkedin.com/in/shifathossainhere",
+  linkedin: "https://www.linkedin.com/in/shifathere",
   liveUrl: "https://shifathossain.vercel.app",
   tagline:
     "Frontend developer building fast, smooth web apps with React, TypeScript and Tailwind.",
