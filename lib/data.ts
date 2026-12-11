@@ -80,8 +80,16 @@ export const experience = [
 
 export type Project = {
   title: string;
+  /** Short mono label shown under the title, e.g. "Full-stack · LMS". */
+  category: string;
   description: string;
   tags: string[];
+  /** Preview screenshot under /public, e.g. "/projects/gradleap-lms.webp". */
+  image: string;
+  /** Optional demo video under /public — shows a Demo button in the preview frame. */
+  video?: string;
+  /** Bare domain shown in the preview's browser bar. */
+  domain: string;
   featured?: boolean;
   privateRepo?: boolean;
   link?: string;
@@ -91,46 +99,58 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "GradLeap LMS",
+    category: "Full-stack · Learning platform",
     description:
-      "A full-stack learning platform: course marketplace, live batches, books and a My Learning dashboard. I built it end to end — the React frontend and the Django backend.",
-    tags: [
-      "React 19",
-      "Vite",
-      "TypeScript",
-      "TanStack Query",
-      "Zustand",
-      "Framer Motion",
-      "Tailwind CSS",
-      "Django 5",
-      "DRF",
-      "PostgreSQL",
-      "Redis",
-    ],
+      "Course marketplace, live batches, books and a My Learning dashboard. I built it end to end — the React frontend and the Django backend.",
+    tags: ["React 19", "TypeScript", "Tailwind CSS", "Django 5", "PostgreSQL", "Redis"],
+    image: "/projects/gradleap-lms.webp",
+    domain: "gradleap.org",
     featured: true,
     privateRepo: true,
+  },
+  {
+    title: "A Class Education & Consultancy",
+    category: "Client website · Study abroad",
+    description:
+      "Study and work-abroad consultancy site built at GradLeap: country and course directories with detail pages, consultation booking and lead forms.",
+    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "React Router", "Django"],
+    image: "/projects/a-class.webp",
+    domain: "aclasseducationconsultancy.com",
+    featured: true,
+    privateRepo: true,
+    link: "https://aclasseducationconsultancy.com/",
   },
   // ── Real projects — live on Vercel, code on GitHub. ────────────────
   {
     title: "Task Board",
+    category: "Web app · Productivity",
     description:
       "A task board to plan work. Drag tasks between To Do, Doing and Done, filter by priority, search, and everything is saved in your browser.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Drag & Drop", "localStorage"],
+    image: "/projects/task-board.webp",
+    domain: "task-board-one-mauve.vercel.app",
     link: "https://task-board-one-mauve.vercel.app/",
     github: "https://github.com/Shifourt/task-board",
   },
   {
     title: "Weather Dashboard",
+    category: "Web app · Live data",
     description:
       "Search any city for the current weather, today's hourly temperatures and the 7-day forecast. Live data from Open-Meteo — no API key needed.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "TanStack Query", "Open-Meteo"],
+    image: "/projects/weather-dashboard.webp",
+    domain: "weather-dashboard-pi-lac.vercel.app",
     link: "https://weather-dashboard-pi-lac.vercel.app/",
     github: "https://github.com/Shifourt/weather-dashboard",
   },
   {
     title: "Mini Shop",
+    category: "eCommerce demo · Storefront",
     description:
       "A small storefront demo. Browse 14 products, search, filter by category, sort by price, and manage a cart that remembers your items.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Zustand"],
+    image: "/projects/mini-shop.webp",
+    domain: "mini-shop-amber.vercel.app",
     link: "https://mini-shop-amber.vercel.app/",
     github: "https://github.com/Shifourt/mini-shop",
   },
