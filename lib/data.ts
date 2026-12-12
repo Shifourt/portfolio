@@ -106,7 +106,7 @@ export const projects: Project[] = [
     image: "/projects/gradleap-lms.webp",
     domain: "gradleap.org",
     featured: true,
-    privateRepo: true,
+    github: "https://github.com/Shifourt/Gradleap-Website",
   },
   {
     title: "A Class Education & Consultancy",
