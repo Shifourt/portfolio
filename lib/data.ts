@@ -6,27 +6,27 @@
 
 export const site = {
   name: "Shifat Hossain",
-  role: "Frontend Developer",
+  role: "Full Stack Developer",
   location: "Shariatpur, Dhaka, Bangladesh",
   email: "shifatwhere@gmail.com",
   github: "https://github.com/Shifourt",
   linkedin: "https://www.linkedin.com/in/shifathere",
   liveUrl: "https://shifathossain.vercel.app",
   tagline:
-    "Frontend developer building fast, smooth web apps with React, TypeScript and Tailwind.",
-  availability: "Open to remote frontend roles",
+    "Full stack developer building fast, smooth web apps with React, TypeScript, Tailwind and Django.",
+  availability: "Open to remote full stack roles",
 };
 
 export const about = {
   paragraphs: [
-    "I'm a frontend developer from Bangladesh who cares about speed, polish and the small details that make a website feel alive.",
-    "I built a complete learning-management platform end to end — frontend and backend — and I'm now looking for remote frontend roles where I can keep building fast, smooth products.",
+    "I'm a full stack developer from Bangladesh who cares about speed, polish and the small details that make a website feel alive.",
+    "I built a complete learning-management platform end to end — frontend and backend — and I'm now looking for remote full stack roles where I can keep building fast, smooth products.",
   ],
   facts: [
     { label: "Location", value: "Shariatpur, Dhaka, Bangladesh" },
     { label: "Focus", value: "Frontend · React · TypeScript" },
     { label: "English", value: "IELTS 7.0 (Academic)" },
-    { label: "Status", value: "Open to remote frontend roles" },
+    { label: "Status", value: "Open to remote full stack roles" },
   ],
 };
 
