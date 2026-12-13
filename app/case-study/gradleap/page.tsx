@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import StudentJourneyDiagram from "@/components/StudentJourneyDiagram";
 
 export const metadata: Metadata = {
   title: "GradLeap LMS — Case Study · Shifat Hossain",
@@ -196,6 +197,21 @@ export default function GradLeapCaseStudy() {
                 </p>
               </article>
             ))}
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section className="mt-20">
+          <h2 className="font-display text-3xl font-bold tracking-tight">
+            Student journey
+          </h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-muted">
+            The path every student takes through the platform — from first
+            visit to finished course, without leaving the product.
+          </p>
+          <div className="mt-8">
+            <StudentJourneyDiagram />
           </div>
         </section>
       </Reveal>
