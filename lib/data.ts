@@ -176,8 +176,8 @@ export const projects: Project[] = [
 export const education = [
   {
     title: "Bachelor's in Management (Honours)",
-    school: "Habibullah Bahar University College",
-    period: "2022 – 2025",
+    school: "National University | Bangladesh",
+    period: "2022 – Present",
     detail: "Management",
   },
   {
