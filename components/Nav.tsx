@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Education", href: "/#education" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export default function Nav({ onReplayIntro }: { onReplayIntro: () => void }) {
@@ -43,7 +43,7 @@ export default function Nav({ onReplayIntro }: { onReplayIntro: () => void }) {
         aria-label="Main"
       >
         <a
-          href="#top"
+          href="/#top"
           onClick={onReplayIntro}
           className="font-display text-xl font-bold tracking-tight"
           aria-label="Shifat Hossain — back to top (click to replay the intro)"
@@ -60,7 +60,7 @@ export default function Nav({ onReplayIntro }: { onReplayIntro: () => void }) {
           ))}
         </ul>
         <a
-          href="#contact"
+          href="/#contact"
           className="rounded-full bg-volt px-4 py-2 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-105"
         >
           Let&rsquo;s talk

@@ -94,6 +94,10 @@ export type Project = {
   privateRepo?: boolean;
   link?: string;
   github?: string;
+  /** Outcome/scale chips shown on featured cards, e.g. { value: "336", label: "commits" }. */
+  metrics?: { value: string; label: string }[];
+  /** Internal case-study route, e.g. "/case-study/gradleap". */
+  caseStudy?: string;
 };
 
 export const projects: Project[] = [
@@ -107,6 +111,13 @@ export const projects: Project[] = [
     domain: "gradleap.org",
     featured: true,
     github: "https://github.com/Shifourt/Gradleap-Website",
+    caseStudy: "/case-study/gradleap",
+    metrics: [
+      { value: "336", label: "commits" },
+      { value: "184", label: "React components" },
+      { value: "51", label: "API endpoints" },
+      { value: "32", label: "data models" },
+    ],
   },
   {
     title: "A Class Education & Consultancy",
@@ -119,6 +130,12 @@ export const projects: Project[] = [
     featured: true,
     privateRepo: true,
     link: "https://aclasseducationconsultancy.com/",
+    metrics: [
+      { value: "2", label: "country directories" },
+      { value: "5", label: "course pages" },
+      { value: "4", label: "office locations" },
+      { value: "Live", label: "client website" },
+    ],
   },
   // ── Real projects — live on Vercel, code on GitHub. ────────────────
   {
