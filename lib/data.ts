@@ -209,8 +209,8 @@ export const certification = {
 export const languages = [
   { name: "Bengali", level: "Native" },
   { name: "English", level: "IELTS 7.0" },
-  { name: "Hindi", level: "Proficient" },
-  { name: "Urdu", level: "Proficient" },
+  { name: "Hindi", level: "Conversational (spoken only)" },
+  { name: "Urdu", level: "Conversational (spoken only)" },
 ];
 
 export const marqueeItems = [
