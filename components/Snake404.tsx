@@ -21,6 +21,8 @@ type SnakeSpec = {
   entryLength: number;
   color: string;
   delay: number; // ms
+  /** Curved tail swoosh under the digit, drawn at the same time. */
+  tail: string;
 };
 
 // Canvas 960 x 360. Digit 4 trace (continuous):
@@ -34,20 +36,23 @@ const SNAKES: SnakeSpec[] = [
     entryLength: 320,
     color: "#a3e635", // volt
     delay: 0,
+    tail: "M 215 335 C 110 445, 330 490, 452 340",
   },
   {
     // 0 — enters from below.
     d: "M 480 470 L 480 320 A 92 140 0 1 1 480 40 A 92 140 0 1 1 480 320",
     entryLength: 150,
     color: "#eab308", // gold, like the ambient snake's food
-    delay: 380,
+    delay: 0,
+    tail: "M 480 335 C 420 420, 545 420, 560 345",
   },
   {
     // Second 4 — enters from the top-right corner.
     d: "M 1050 -70 L 685 215 L 795 40 L 845 40 L 845 215 L 920 215 L 845 215 L 845 320",
     entryLength: 463,
     color: "#f2f1ea", // paper
-    delay: 760,
+    delay: 0,
+    tail: "M 845 335 C 765 435, 905 455, 918 345",
   },
 ];
 
@@ -62,6 +67,8 @@ function easeInOut(t: number) {
 export default function Snake404() {
   const pathRefs = React.useRef<(SVGPathElement | null)[]>([]);
   const digitRefs = React.useRef<(SVGPathElement | null)[]>([]);
+  const innerRefs = React.useRef<(SVGPathElement | null)[]>([]);
+  const tailRefs = React.useRef<(SVGPathElement | null)[]>([]);
   const headRefs = React.useRef<(SVGGElement | null)[]>([]);
   const dotRefs = React.useRef<(SVGCircleElement | null)[][]>(
     SNAKES.map(() => []),
@@ -94,6 +101,13 @@ export default function Snake404() {
           Math.min(digitTotal, travelled - snake.entryLength),
         );
         digit.style.strokeDasharray = `${digitDrawn} ${digitTotal + 1}`;
+        const inner = innerRefs.current[i];
+        if (inner) inner.style.strokeDasharray = `${digitDrawn} ${digitTotal + 1}`;
+        const tail = tailRefs.current[i];
+        if (tail) {
+          const tailTotal = tail.getTotalLength();
+          tail.style.strokeDasharray = `${t * tailTotal} ${tailTotal + 1}`;
+        }
 
         // Head position + facing.
         const headDist = Math.min(travelled, total);
@@ -147,7 +161,7 @@ export default function Snake404() {
 
   return (
     <svg
-      viewBox="0 0 960 360"
+      viewBox="0 0 960 520"
       className="w-full max-w-4xl"
       role="img"
       aria-label="404 — three snakes forming the numbers"
@@ -192,6 +206,33 @@ export default function Snake404() {
             strokeDashoffset={-snake.entryLength}
             ref={(el) => {
               digitRefs.current[i] = el;
+            }}
+          />
+          {/* Hollow centre — double-outline look from Rafi's sketch */}
+          <path
+            d={snake.d}
+            fill="none"
+            stroke="#0a0a0b"
+            strokeWidth={20}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray="0 10000"
+            strokeDashoffset={-snake.entryLength}
+            ref={(el) => {
+              innerRefs.current[i] = el;
+            }}
+          />
+          {/* Tail swoosh under the digit */}
+          <path
+            d={snake.tail}
+            fill="none"
+            stroke={snake.color}
+            strokeWidth={7}
+            strokeLinecap="round"
+            strokeDasharray="0 10000"
+            opacity={0.9}
+            ref={(el) => {
+              tailRefs.current[i] = el;
             }}
           />
           {/* Body segments */}
